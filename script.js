@@ -1,57 +1,31 @@
-console.log('¡Hola desde JavaScript!');
+// === ADIVINA EL NÚMERO ===
+// El programa genera un número secreto entre 1 y 100
+// El jugador intenta adivinarlo
 
-let nombre = 'Luis Abel';
-let edad = 30;
-let estaAprendiendo = true;
+console.log('=== Adivina el Número ===');
 
-console.log(nombre);
-console.log(edad);
-console.log(estaAprendiendo);
+// --- Generar número secreto ---
+const numeroSecreto = Math.floor(Math.random() * 100) + 1;
 
-console.log(typeof nombre);          // string
-console.log(typeof edad);            // number
-console.log(typeof estaAprendiendo); // boolean
+// Temporal: ver el número para probar (lo quitaremos después)
+console.log('(DEBUG) Número secreto:', numeroSecreto);
 
-const curso = 'Code 101';
-const maxIntentos = 10;
+//------------------------------
 
-console.log(curso);
-console.log(maxIntentos);
+// --- Pedir intento al jugador ---
+let intento = prompt('Adivina el número (1-100):');
+intento = Number(intento);
 
-let nombreUsuario = prompt('¿Cómo te llamas?');
-let edadUsuario = prompt('¿Cuántos años tienes?');
+console.log('Intento del jugador:', intento);
+console.log('Tipo:', typeof intento);
 
-alert('Hola ' + nombreUsuario + ', tienes ' + edadUsuario + ' años.');
-
-console.log('Nombre:', nombreUsuario);
-console.log('Edad:', edadUsuario, '| Tipo:', typeof edadUsuario);
-
-
-//---------
+if (intento === numeroSecreto) {
+  alert('🎉 ¡Correcto! El número era ' + numeroSecreto);
+} else {
+  alert('❌ Incorrecto. El número era ' + numeroSecreto);
+}
 
 
-let a = 20;
-let b = 7;
 
-console.log('Suma:', a + b);           
-console.log('Resta:', a - b);          
-console.log('Multiplicación:', a * b); 
-console.log('División:', a / b);       
-console.log('Módulo:', a % b);         
 
-console.log('5' + 3);
-console.log(5 + 3);
-console.log('5' - 3);
-
-let saludo1 = 'Hola ' + nombreUsuario + ', tienes ' + edadUsuario + ' años.';
-console.log(saludo1);
-
-let saludo2 = `Hola ${nombreUsuario}, tienes ${edadUsuario} años.`;
-console.log(saludo2);
-
-let anioActual = 2026;
-let anioNacimiento = anioActual - Number(edadUsuario);
-
-let mensajeNacimiento = `Hola ${nombreUsuario}, naciste aproximadamente en ${anioNacimiento}`;
-console.log(mensajeNacimiento);
 
