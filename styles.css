@@ -88,7 +88,7 @@ input::placeholder { color: #9cc2ff; }
 /* Ocultar flechas del input numérico */
 input::-webkit-inner-spin-button,
 input::-webkit-outer-spin-button { -webkit-appearance: none; }
-input[type=number] { -moz-appearance: textfield; }
+input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 
 button {
   font-family: 'Press Start 2P', monospace;
