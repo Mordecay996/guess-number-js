@@ -1,0 +1,161 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Press Start 2P', monospace;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #1a0b3d 0%, #05010D 60%);
+  color: #eee;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+/* El mueble arcade */
+.game-card {
+  background: #05010D;
+  border: 6px solid #3A86FF;
+  border-radius: 36px 36px 8px 8px;
+  padding: 36px 32px;
+  max-width: 900px;
+  width: 100%;
+  min-height: calc(100vh - 40px);
+  text-align: center;
+  box-shadow: 0 0 30px rgba(58, 134, 255, 0.5), 0 0 80px rgba(255, 0, 110, 0.25);
+  transition: border-color 0.5s, box-shadow 0.5s;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-content: center;
+  gap: 20px;
+}
+
+/* Todo ocupa el ancho completo. Lo que agregues después irá al final */
+.game-card > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  order: 10;
+}
+
+/* Orden en pantalla */
+.game-card > h1 { order: 1; }
+.game-card > .subtitle { order: 2; }
+.game-card > #mensaje { order: 3; }
+.game-card > .controls { order: 4; }
+.game-card > #contador { order: 5; grid-column: 1 / 2; }
+.game-card > #historial { order: 6; grid-column: 2 / 3; }
+.game-card > #btnReiniciar { order: 7; justify-self: center; }
+
+h1 {
+  color: #FF006E;
+  font-size: clamp(1.2rem, 4.5vw, 2.4rem);
+  text-shadow: 3px 3px 0 #3A86FF;
+  margin-bottom: 0;
+}
+
+.subtitle {
+  color: #9cc2ff;
+  font-size: 0.75rem;
+  margin-bottom: 0;
+}
+
+.controls {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+input {
+  font-family: 'Press Start 2P', monospace;
+  padding: 16px;
+  font-size: 28px;
+  width: 180px;
+  text-align: center;
+  border: 4px solid #3A86FF;
+  border-radius: 4px;
+  background: #0d0620;
+  color: #fff;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+input:focus {
+  border-color: #FF006E;
+  box-shadow: 0 0 18px rgba(255, 0, 110, 0.6);
+}
+input::placeholder { color: #9cc2ff; }
+/* Ocultar flechas del input numérico */
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button { -webkit-appearance: none; }
+input[type=number] { -moz-appearance: textfield; }
+
+button {
+  font-family: 'Press Start 2P', monospace;
+  padding: 18px 28px;
+  font-size: 16px;
+  background-color: #FF006E;
+  color: #05010D;
+  border: none;
+  border-radius: 4px;
+  box-shadow: 0 6px 0 #8a003c;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.3s;
+}
+button:hover {
+  background-color: #ff3d8e;
+  transform: translateY(-2px);
+}
+button:active { transform: translateY(4px); }
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* La pantalla de la máquina */
+#mensaje {
+  font-size: clamp(1.1rem, 4vw, 2.2rem);
+  margin: 0;
+  min-height: 240px;
+  padding: 24px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 4px solid #FF006E;
+  border-radius: 16px;
+  background: repeating-linear-gradient(#0d0620 0px, #0d0620 4px, #05010D 4px, #05010D 8px);
+  transition: font-size 0.3s;
+}
+
+#contador,
+#historial {
+  border: 2px solid #3A86FF;
+  padding: 14px 10px;
+  font-size: 0.7rem;
+  color: #9cc2ff;
+}
+
+#historial {
+  margin-top: 0;
+}
+
+#btnReiniciar {
+  background-color: #3A86FF;
+  box-shadow: 0 6px 0 #1d4a99;
+  margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+  .game-card > #contador,
+  .game-card > #historial { grid-column: 1 / -1; }
+}
+
+@media (max-width: 480px) {
+  body { padding: 10px; }
+  .game-card { padding: 24px 14px; min-height: calc(100vh - 20px); border-width: 4px; }
+  .controls { flex-direction: column; align-items: center; }
+  input { width: 80%; }
+  button { width: 80%; }
+  #mensaje { min-height: 180px; }
+}

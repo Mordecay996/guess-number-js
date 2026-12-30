@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Adivina el Número</title>
+  <title>Arcade del Agujero Negro</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="game-card" id="game-card">
-    <h1>🎯 Adivina el Número</h1>
-    <p class="subtitle">Estoy pensando en un número del 1 al 100...</p>
+    <h1>Arcade del Agujero Negro</h1>
+    <p class="subtitle">Adivina del 1 al 100, si puedes</p>
 
     <div class="controls">
-      <input type="number" id="inputIntento" min="1" max="100" placeholder="?">
-      <button id="btnAdivinar">Adivinar</button>
+      <input type="number" id="inputIntento" min="1" max="100" placeholder="1-100">
+      <button id="btnAdivinar">Retar</button>
     </div>
 
     <p id="mensaje"></p>
@@ -21,10 +21,11 @@
     <p id="historial">Historial: </p>
 
     <button id="btnReiniciar" style="display: none;">
-      🔄 Jugar de nuevo
+      Revancha
     </button>
   </div>
 
+  <script src="estilos.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
-// === ADIVINA EL NÚMERO - Versión DOM Completa ===
+// === ADIVINA EL NÚMERO - Versión DOM ===
 
+// --- Seleccionar elementos del HTML ---
 const inputIntento = document.getElementById('inputIntento');
 const btnAdivinar = document.getElementById('btnAdivinar');
 const mensaje = document.getElementById('mensaje');
@@ -8,63 +9,74 @@ const historial = document.getElementById('historial');
 const btnReiniciar = document.getElementById('btnReiniciar');
 const tarjeta = document.getElementById('game-card');
 
+// --- Variables del juego ---
 let numeroSecreto = Math.floor(Math.random() * 100) + 1;
 let intentos = 0;
 let historialIntentos = [];
 
 console.log('(DEBUG) Número secreto:', numeroSecreto);
 
+// --- Mostrar un mensaje en la página ---
 function mostrarMensaje(texto, color) {
   mensaje.textContent = texto;
   mensaje.style.color = color;
 }
 
+// --- Pista de cercanía ---
 function obtenerPista(intento, secreto) {
   let diferencia = Math.abs(intento - secreto);
 
   if (diferencia <= 5) {
-    return '🔥 ¡Muy cerca!';
+    return 'Demasiado cerca. Me estás poniendo nervioso.';
   } else if (diferencia <= 15) {
-    return '♨️ Caliente';
+    return 'Cerca, pero todavía sigo ganando.';
   } else if (diferencia <= 30) {
-    return '🌤️ Tibio';
+    return 'Lejos. Mi abuela juega mejor.';
   } else {
-    return '❄️ Frío';
+    return 'Lejísimos. Ni siquiera estás compitiendo.';
   }
 }
 
+// --- Función principal ---
 function verificarIntento() {
   let valor = Number(inputIntento.value);
 
+  // Validar entrada
   if (isNaN(valor) || valor < 1 || valor > 100) {
-    mostrarMensaje('⚠️ Ingresa un número del 1 al 100', 'orange');
+    mostrarMensaje('¿No sabes contar? Del 1 al 100.', COLOR_AVISO);
     return;
   }
 
+  // Incrementar contador
   intentos++;
   contador.textContent = 'Intentos: ' + intentos;
 
+  // Agregar al historial
   historialIntentos.push(valor);
   historial.textContent = 'Historial: ' + historialIntentos.join(', ');
 
+  // Comparar con el número secreto
   if (valor === numeroSecreto) {
-    mostrarMensaje('🎉 ¡Correcto! Era el ' + numeroSecreto, '#00ff88');
+    mostrarMensaje('Imposible. Me venciste; la ciudad respira.', COLOR_VICTORIA);
     btnAdivinar.disabled = true;
     btnReiniciar.style.display = 'inline-block';
-    tarjeta.style.borderColor = '#00ff88';
-    tarjeta.style.boxShadow = '0 0 40px rgba(0, 255, 136, 0.3)';
+    // Celebración visual: la tarjeta brilla verde
+    tarjeta.style.borderColor = BORDE_VICTORIA;
+    tarjeta.style.boxShadow = SOMBRA_VICTORIA;
   } else if (valor > numeroSecreto) {
     let pista = obtenerPista(valor, numeroSecreto);
-    mostrarMensaje('📈 Muy alto. ' + pista, '#ff6b6b');
+    mostrarMensaje('Te pasaste, presumido. ' + pista, COLOR_MUY_ALTO);
   } else {
     let pista = obtenerPista(valor, numeroSecreto);
-    mostrarMensaje('📉 Muy bajo. ' + pista, '#4ecdc4');
+    mostrarMensaje('Te quedaste corto, novato. ' + pista, COLOR_MUY_BAJO);
   }
 
+  // Limpiar input y enfocar
   inputIntento.value = '';
   inputIntento.focus();
 }
 
+// --- Reiniciar juego ---
 function reiniciarJuego() {
   numeroSecreto = Math.floor(Math.random() * 100) + 1;
   intentos = 0;
@@ -72,26 +84,30 @@ function reiniciarJuego() {
 
   contador.textContent = 'Intentos: 0';
   historial.textContent = 'Historial: ';
-  mostrarMensaje('🎯 ¡Nuevo juego! Adivina el número...', '#e94560');
+  mostrarMensaje('¿Revancha? Elige un número, si puedes.', COLOR_INICIO);
 
   btnAdivinar.disabled = false;
   btnReiniciar.style.display = 'none';
   inputIntento.value = '';
   inputIntento.focus();
 
-  tarjeta.style.borderColor = 'rgba(233, 69, 96, 0.3)';
-  tarjeta.style.boxShadow = '0 8px 32px rgba(0, 0, 0, 0.4)';
+  // Resetear celebración visual
+  tarjeta.style.borderColor = BORDE_NORMAL;
+  tarjeta.style.boxShadow = SOMBRA_NORMAL;
 
   console.log('(DEBUG) Nuevo número secreto:', numeroSecreto);
 }
 
+// --- Conectar eventos ---
 btnAdivinar.addEventListener('click', verificarIntento);
 btnReiniciar.addEventListener('click', reiniciarJuego);
 
+// --- Enter también funciona (menos cuando ya ganaste) ---
 inputIntento.addEventListener('keypress', function(evento) {
-  if (evento.key === 'Enter') {
+  if (evento.key === 'Enter' && !btnAdivinar.disabled) {
     verificarIntento();
   }
 });
 
-mostrarMensaje('¡Bienvenido al juego!', '#e94560');
+// --- Mensaje inicial ---
+mostrarMensaje('Atrévete. Dudo que lo adivines.', COLOR_INICIO);
