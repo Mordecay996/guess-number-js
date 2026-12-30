@@ -146,6 +146,156 @@ button:disabled {
   margin-top: 4px;
 }
 
+/* Nombre del jugador, arriba de todo */
+.game-card > #jugador {
+  order: 0;
+  color: #9cc2ff;
+  font-size: 0.75rem;
+}
+
+/* Fondo oscuro que tapa el juego */
+#bienvenida {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(5, 1, 13, 0.85);
+  z-index: 10;
+  transition: background-color 0.5s, visibility 0.5s;
+}
+
+/* El drawer */
+#drawerBienvenida {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(420px, 90%);
+  height: 100%;
+  overflow-y: auto;
+  padding: 32px 20px;
+  background: #05010D;
+  border-left: 6px solid #3A86FF;
+  box-shadow: -10px 0 40px rgba(255, 0, 110, 0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  transition: transform 0.5s;
+}
+
+#drawerBienvenida h2 {
+  color: #FF006E;
+  font-size: 1.1rem;
+}
+
+#drawerBienvenida label {
+  color: #9cc2ff;
+  font-size: 0.75rem;
+}
+
+#inputNombre {
+  width: 100%;
+  font-size: 16px;
+}
+
+#avisoNombre {
+  min-height: 40px;
+  font-size: 0.75rem;
+}
+
+/* Botones de ranking y jugador */
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.acciones button,
+#btnCerrarRanking {
+  background-color: #3A86FF;
+  box-shadow: 0 6px 0 #1d4a99;
+}
+
+/* Fondo del ranking, cerrado al inicio */
+#ranking {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9;
+  visibility: hidden;
+  background-color: transparent;
+  transition: background-color 0.5s, visibility 0.5s;
+}
+
+/* Drawer del ranking */
+#drawerRanking {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(420px, 95%);
+  height: 100%;
+  overflow-y: auto;
+  padding: 32px 12px;
+  background: #05010D;
+  border-left: 6px solid #3A86FF;
+  box-shadow: -10px 0 40px rgba(255, 0, 110, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  transform: translateX(100%);
+  transition: transform 0.5s;
+}
+
+#drawerRanking h2 {
+  color: #FF006E;
+  font-size: 1.1rem;
+}
+
+#rankingVacio {
+  color: #9cc2ff;
+  font-size: 0.75rem;
+}
+
+#tablaRanking {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.65rem;
+}
+
+#tablaRanking th,
+#tablaRanking td {
+  padding: 12px 4px;
+  border-bottom: 2px solid #3A86FF;
+  overflow-wrap: anywhere;
+}
+
+#tablaRanking th {
+  color: #9cc2ff;
+}
+
+/* Primer puesto: corona de neón */
+.primero {
+  text-shadow: 0 0 10px currentColor;
+}
+
+.primero td:nth-child(2)::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 14px;
+  margin-right: 8px;
+  background: currentColor;
+  clip-path: polygon(0 100%, 0 15%, 25% 55%, 50% 0, 75% 55%, 100% 15%, 100% 100%);
+}
+
 @media (max-width: 600px) {
   .game-card > #contador,
   .game-card > #historial { grid-column: 1 / -1; }

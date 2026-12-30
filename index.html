@@ -8,6 +8,7 @@
 </head>
 <body>
   <div class="game-card" id="game-card">
+    <p id="jugador"></p>
     <h1>Arcade del Agujero Negro</h1>
     <p class="subtitle">Adivina del 1 al 100, si puedes</p>
 
@@ -17,12 +18,47 @@
     </div>
 
     <p id="mensaje"></p>
-    <p id="contador">Intentos: 0</p>
+    <p id="contador">Intentos: 0 de 6</p>
     <p id="historial">Historial: </p>
 
     <button id="btnReiniciar" style="display: none;">
       Revancha
     </button>
+
+    <div class="acciones">
+      <button id="btnRanking">Ver ranking</button>
+      <button id="btnCambiar">Cambiar jugador</button>
+    </div>
+  </div>
+
+  <!-- Ranking (drawer) -->
+  <div id="ranking">
+    <div id="drawerRanking">
+      <h2>Héroes de la ciudad</h2>
+      <p id="rankingVacio">La ciudad sigue esperando un héroe.</p>
+      <table id="tablaRanking">
+        <thead>
+          <tr>
+            <th>Rango</th>
+            <th>Héroe</th>
+            <th>Intentos</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpoRanking"></tbody>
+      </table>
+      <button id="btnCerrarRanking">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Pantalla de bienvenida (drawer) -->
+  <div id="bienvenida">
+    <div id="drawerBienvenida">
+      <h2>El agujero negro despierta. ¿Tú, héroe?</h2>
+      <label for="inputNombre">Escribe tu nombre antes de perder.</label>
+      <input type="text" id="inputNombre" maxlength="12" placeholder="Tu nombre">
+      <p id="avisoNombre"></p>
+      <button id="btnEntrar">Salvar la ciudad</button>
+    </div>
   </div>
 
   <script src="estilos.js"></script>
