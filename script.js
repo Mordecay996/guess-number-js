@@ -24,6 +24,7 @@ const rankingVacio = document.getElementById('rankingVacio');
 const btnRanking = document.getElementById('btnRanking');
 const btnCerrarRanking = document.getElementById('btnCerrarRanking');
 const btnCambiar = document.getElementById('btnCambiar');
+const agujero = document.getElementById('agujero');
 
 // --- Variables del juego ---
 let numeroSecreto = Math.floor(Math.random() * 100) + 1;
@@ -74,6 +75,11 @@ function verificarIntento() {
   historialIntentos.push(valor);
   historial.textContent = 'Historial: ' + historialIntentos.join(', ');
 
+  // Si falla, el agujero se come un planeta
+  if (valor !== numeroSecreto) {
+    devorarPlaneta(intentos);
+  }
+
   // Comparar con el número secreto
   if (valor === numeroSecreto) {
     mostrarMensaje('Imposible. Me venciste; la ciudad respira.', COLOR_VICTORIA);
@@ -82,6 +88,7 @@ function verificarIntento() {
     // Celebración visual: la tarjeta brilla verde
     tarjeta.style.borderColor = BORDE_VICTORIA;
     tarjeta.style.boxShadow = SOMBRA_VICTORIA;
+    restaurarPlanetas();
     // Guardar en el ranking
     guardarPuntaje();
   } else if (intentos === MAX_INTENTOS) {
@@ -99,6 +106,7 @@ function verificarIntento() {
   // Limpiar input y enfocar
   inputIntento.value = '';
   inputIntento.focus();
+
 
   // --- Ranking ---
 function leerPuntajes() {
@@ -201,6 +209,7 @@ function reiniciarJuego() {
   contador.textContent = 'Intentos: 0 de ' + MAX_INTENTOS;
   historial.textContent = 'Historial: ';
   mostrarMensaje('¿Revancha? Elige un número, si puedes.', COLOR_INICIO);
+  restaurarPlanetas();
 
   btnAdivinar.disabled = false;
   btnReiniciar.style.display = 'none';
@@ -263,3 +272,19 @@ inputNombre.addEventListener('keypress', function(evento) {
 inputIntento.disabled = true;
 btnAdivinar.disabled = true;
 inputNombre.focus();
+
+// --- Planetas ---
+function devorarPlaneta(numero) {
+  const planeta = document.getElementById('planeta' + numero);
+  const distancia = agujero.offsetLeft - planeta.offsetLeft;
+  planeta.style.transform = 'translateX(' + distancia + 'px) rotate(720deg) scale(0)';
+  planeta.style.opacity = '0';
+}
+
+function restaurarPlanetas() {
+  for (let i = 1; i <= MAX_INTENTOS; i++) {
+    const planeta = document.getElementById('planeta' + i);
+    planeta.style.transform = '';
+    planeta.style.opacity = '1';
+  }
+}
