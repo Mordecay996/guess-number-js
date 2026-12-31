@@ -106,7 +106,7 @@ function verificarIntento() {
   // Limpiar input y enfocar
   inputIntento.value = '';
   inputIntento.focus();
-
+}
 
   // --- Ranking ---
 function leerPuntajes() {
@@ -198,7 +198,7 @@ btnRanking.addEventListener('click', mostrarRanking);
 btnCerrarRanking.addEventListener('click', cerrarRanking);
 btnCambiar.addEventListener('click', cambiarJugador);
 
-}
+
 
 // --- Reiniciar juego ---
 function reiniciarJuego() {
