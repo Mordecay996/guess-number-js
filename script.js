@@ -61,7 +61,7 @@ function obtenerPista(intento, secreto) {
 function verificarIntento() {
   let valor = Number(inputIntento.value);
 
-  // Validar entrada (un número inválido no gasta intento)
+  // Validar entrada (un número inválido no cuenta)
   if (isNaN(valor) || valor < 1 || valor > 100) {
     mostrarMensaje('¿No sabes contar? Del 1 al 100.', COLOR_AVISO);
     return;
@@ -69,16 +69,13 @@ function verificarIntento() {
 
   // Incrementar contador
   intentos++;
-  contador.textContent = 'Intentos: ' + intentos + ' de ' + MAX_INTENTOS;
+  contador.textContent = 'Intentos: ' + intentos;
 
   // Agregar al historial
   historialIntentos.push(valor);
   historial.textContent = 'Historial: ' + historialIntentos.join(', ');
 
-  // Si falla, el agujero se come un planeta
-  if (valor !== numeroSecreto) {
-    devorarPlaneta(intentos);
-  }
+  
 
   // Comparar con el número secreto
   if (valor === numeroSecreto) {
@@ -88,13 +85,9 @@ function verificarIntento() {
     // Celebración visual: la tarjeta brilla verde
     tarjeta.style.borderColor = BORDE_VICTORIA;
     tarjeta.style.boxShadow = SOMBRA_VICTORIA;
-    restaurarPlanetas();
+    
     // Guardar en el ranking
     guardarPuntaje();
-  } else if (intentos === MAX_INTENTOS) {
-    mostrarMensaje('Perdiste. El agujero negro cena hoy.', COLOR_AVISO);
-    btnAdivinar.disabled = true;
-    btnReiniciar.style.display = 'inline-block';
   } else if (valor > numeroSecreto) {
     let pista = obtenerPista(valor, numeroSecreto);
     mostrarMensaje('Te pasaste, presumido. ' + pista, COLOR_MUY_ALTO);
@@ -206,10 +199,10 @@ function reiniciarJuego() {
   intentos = 0;
   historialIntentos = [];
 
-  contador.textContent = 'Intentos: 0 de ' + MAX_INTENTOS;
+    contador.textContent = 'Intentos: 0';
   historial.textContent = 'Historial: ';
   mostrarMensaje('¿Revancha? Elige un número, si puedes.', COLOR_INICIO);
-  restaurarPlanetas();
+
 
   btnAdivinar.disabled = false;
   btnReiniciar.style.display = 'none';
@@ -273,18 +266,3 @@ inputIntento.disabled = true;
 btnAdivinar.disabled = true;
 inputNombre.focus();
 
-// --- Planetas ---
-function devorarPlaneta(numero) {
-  const planeta = document.getElementById('planeta' + numero);
-  const distancia = agujero.offsetLeft - planeta.offsetLeft;
-  planeta.style.transform = 'translateX(' + distancia + 'px) rotate(720deg) scale(0)';
-  planeta.style.opacity = '0';
-}
-
-function restaurarPlanetas() {
-  for (let i = 1; i <= MAX_INTENTOS; i++) {
-    const planeta = document.getElementById('planeta' + i);
-    planeta.style.transform = '';
-    planeta.style.opacity = '1';
-  }
-}
