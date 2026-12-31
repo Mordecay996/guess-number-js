@@ -75,8 +75,6 @@ function verificarIntento() {
   historialIntentos.push(valor);
   historial.textContent = 'Historial: ' + historialIntentos.join(', ');
 
-  
-
   // Comparar con el número secreto
   if (valor === numeroSecreto) {
     mostrarMensaje('Imposible. Me venciste; la ciudad respira.', COLOR_VICTORIA);
@@ -190,7 +188,6 @@ function cambiarJugador() {
 btnRanking.addEventListener('click', mostrarRanking);
 btnCerrarRanking.addEventListener('click', cerrarRanking);
 btnCambiar.addEventListener('click', cambiarJugador);
-
 
 
 // --- Reiniciar juego ---
