@@ -203,7 +203,6 @@ function reiniciarJuego() {
   historial.textContent = 'Historial: ';
   mostrarMensaje('¿Revancha? Elige un número, si puedes.', COLOR_INICIO);
 
-
   btnAdivinar.disabled = false;
   btnReiniciar.style.display = 'none';
   inputIntento.value = '';
